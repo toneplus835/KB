@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", "Georgia", serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-forest-950: #0E231A;
+  --color-forest-900: #13261C;
+  --color-forest-800: #1B4332;
+  --color-forest-700: #23533E;
+  --color-forest-600: #2D6A4F;
+  --color-forest-100: #E8F0EB;
+  --color-forest-50: #F2F6F3;
+
+  --color-gold-700: #806730;
+  --color-gold-600: #9C7F3F;
+  --color-gold-500: #B0924E;
+  --color-gold-100: #F6F0E1;
+  --color-gold-50: #FBF8F1;
+
+  --color-paper: #F8F9F7;
+  --color-surface: #FFFFFF;
+  --color-panel: #F2F4F1;
+  --color-line: #DFE4DD;
+  --color-line-strong: #CBD3C8;
+  --color-ink: #13261C;
+  --color-ink-muted: #4A5951;
+  --color-ink-soft: #66756D;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest-800);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Quiet custom scrollbars for scholarly panes */
+.scroll-quiet::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-quiet::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-quiet::-webkit-scrollbar-thumb {
+  background: #CBD3C8;
+  border-radius: 3px;
+}
+.scroll-quiet::-webkit-scrollbar-thumb:hover {
+  background: #9FA99C;
+}
+
+/* Subtle citation mark animation when jumping to source */
+@keyframes highlightPulse {
+  0% { background-color: rgba(176, 146, 78, 0.42); }
+  100% { background-color: rgba(176, 146, 78, 0.18); }
+}
+
+.citation-highlight {
+  background-color: rgba(176, 146, 78, 0.22);
+  border-bottom: 1.5px solid #9C7F3F;
+  border-radius: 2px;
+  padding: 0 2px;
+  animation: highlightPulse 650ms ease-out;
+}
